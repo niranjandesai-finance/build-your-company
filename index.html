@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Build Your Own Company — Business Simulation</title>
+<meta name="description" content="Pick an industry, start with ₹50 lakh, and run your company for 5-10 years — pricing, hiring, marketing, debt, capex, and expansion decisions all flow through a real financial model to a final valuation. Pure client-side simulation, no backend." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 75 L35 55 L50 65 L65 35 L80 45' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <h1>Build Your Own Company</h1>
+      <div class="sub">A business simulation — 5 industries, real financial engine, one shot to build value</div>
+    </div>
+  </div>
+  <div class="header-links">
+    <a href="https://nnd1106.github.io/" target="_blank" rel="noopener">← Portfolio</a>
+    <a href="https://github.com/Nnd1106/build-your-company" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="main-content" class="shell">
+
+  <!-- ===================== SCREEN 1: SETUP ===================== -->
+  <section class="screen active" id="screen-setup">
+
+    <div class="hero-card">
+      <p class="section-label">How it works</p>
+      <p class="hero-text">
+        You start with <strong>₹50 lakh</strong> in capital. Pick an industry, pick a simulation length, then run
+        your company one year at a time — pricing, hiring, marketing spend, debt, capex, and expansion. Every
+        decision flows through a real Revenue → EBITDA → Net Income → Cash Flow model, year over year, with random
+        events that respond to how you've been playing. At the end, your company gets a real valuation — with the
+        math shown, not just a number.
+      </p>
+    </div>
+
+    <div class="setup-section">
+      <p class="section-label">Choose your industry</p>
+      <div class="industry-grid" id="industry-grid"></div>
+    </div>
+
+    <div class="setup-section">
+      <p class="section-label">Simulation length</p>
+      <div class="years-row">
+        <input type="range" id="years-input" min="5" max="10" step="1" value="8" />
+        <div class="years-display"><span id="years-value">8</span> years</div>
+      </div>
+    </div>
+
+    <button class="btn primary full big" id="start-game-btn" disabled>Pick an industry to begin</button>
+  </section>
+
+  <!-- ===================== SCREEN 2: YEAR DECISION ===================== -->
+  <section class="screen" id="screen-decision">
+
+    <div class="game-topbar">
+      <div class="year-pip-row" id="year-pip-row"></div>
+      <div class="industry-pill" id="industry-pill">—</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="decision-progress-fill" style="width:0%"></div></div>
+
+    <div class="dashboard-grid" id="dashboard-grid"></div>
+
+    <div class="card decision-card">
+      <p class="section-label">Year <span id="decision-year-num">1</span> decisions</p>
+
+      <div class="decision-grid">
+        <div class="decision-item">
+          <div class="control-label"><span>Price <span class="hint-text" id="price-hint"></span></span><span class="value" id="price-val">—</span></div>
+          <input type="range" id="price-input" min="0" max="0" step="0.001" />
+          <div class="range-scale"><span>Lower (more volume)</span><span>Higher (more margin)</span></div>
+        </div>
+
+        <div class="decision-item">
+          <div class="control-label"><span>Hiring — net change in headcount</span><span class="value" id="hires-val">0</span></div>
+          <input type="range" id="hires-input" min="-5" max="10" step="1" value="0" />
+          <div class="range-scale"><span>Layoffs</span><span>Hire</span></div>
+        </div>
+
+        <div class="decision-item">
+          <div class="control-label"><span>Marketing spend (₹L)</span><span class="value" id="marketing-val">0</span></div>
+          <input type="range" id="marketing-input" min="0" max="40" step="0.5" value="5" />
+          <div class="range-scale"><span>Nothing</span><span>Aggressive (diminishing returns)</span></div>
+        </div>
+
+        <div class="decision-item">
+          <div class="control-label"><span>Capex — equipment/infrastructure (₹L)</span><span class="value" id="capex-val">0</span></div>
+          <input type="range" id="capex-input" min="0" max="30" step="0.5" value="0" />
+          <div class="range-scale"><span>None</span><span>Heavy investment</span></div>
+        </div>
+
+        <div class="decision-item">
+          <div class="control-label"><span>New debt this year (₹L)</span><span class="value" id="newdebt-val">0</span></div>
+          <input type="range" id="newdebt-input" min="0" max="80" step="1" value="0" />
+          <div class="range-scale"><span>None</span><span>Heavy borrowing</span></div>
+        </div>
+
+        <div class="decision-item">
+          <div class="control-label"><span>Debt repayment this year (₹L)</span><span class="value" id="repay-val">0</span></div>
+          <input type="range" id="repay-input" min="0" max="0" step="1" value="0" />
+          <div class="range-scale"><span>None</span><span>Pay down max</span></div>
+        </div>
+      </div>
+
+      <label class="expand-toggle" id="expand-toggle-label">
+        <input type="checkbox" id="expand-input" />
+        <span>Expand this year — open a new location/market (<strong><span id="expand-cost">—</span></strong>). Higher risk, higher reward: raises your capacity ceiling and long-run growth, but adds ongoing fixed cost.</span>
+      </label>
+
+      <div class="decision-footer">
+        <div class="cash-check" id="cash-check"></div>
+        <button class="btn primary big" id="submit-year-btn">Run Year <span id="submit-year-num">1</span> →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3: YEAR RESULT ===================== -->
+  <section class="screen" id="screen-result">
+
+    <div class="game-topbar">
+      <div class="year-pip-row" id="year-pip-row-2"></div>
+      <div class="industry-pill" id="industry-pill-2">—</div>
+    </div>
+
+    <div class="result-hero" id="result-hero">
+      <h2 id="result-year-title">Year 1 results</h2>
+    </div>
+
+    <div class="card event-card" id="event-card" style="display:none;">
+      <p class="section-label" id="event-label">Event</p>
+      <p id="event-description"></p>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Income statement</p>
+      <table class="statement-table" id="income-statement-table"></table>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Cash flow</p>
+      <table class="statement-table" id="cashflow-table"></table>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Balance sheet (end of year)</p>
+      <div class="balance-grid" id="balance-grid"></div>
+    </div>
+
+    <div class="notes-list" id="notes-list"></div>
+
+    <button class="btn primary full big" id="continue-btn">Continue →</button>
+  </section>
+
+  <!-- ===================== SCREEN 4: FINAL RESULTS ===================== -->
+  <section class="screen" id="screen-final">
+
+    <div class="result-hero final" id="final-hero">
+      <p class="section-label" id="final-kicker">Simulation complete</p>
+      <h2 id="final-title">Your company</h2>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Revenue, EBITDA, cash &amp; debt over time</p>
+      <div class="chart-wrap tall"><canvas id="trajectory-chart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Final valuation</p>
+      <div class="valuation-columns" id="valuation-columns"></div>
+    </div>
+
+    <div class="card">
+      <p class="section-label">What drove this outcome</p>
+      <div class="narrative-text" id="final-narrative"></div>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Full year-by-year record</p>
+      <div class="table-scroll"><table class="statement-table" id="full-history-table"></table></div>
+    </div>
+
+    <button class="btn primary full big" id="play-again-btn">Build another company →</button>
+  </section>
+
+</main>
+
+<footer class="footer-note">
+  <span>&copy; 2026 Niranjan Desai. Built with vanilla HTML/CSS/JS + Chart.js — no frameworks, no backend, no APIs, nothing saved anywhere. Pure client-side simulation.</span>
+  <span class="footer-links">
+    <a href="https://github.com/Nnd1106" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:mr.niranjandesai@gmail.com">Email</a>
+  </span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/industries.js"></script>
+<script src="assets/js/events.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/valuation.js"></script>
+<script src="assets/js/narrative.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
