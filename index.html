@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Build Your Own Company — Business Simulation</title>
-<meta name="description" content="Pick an industry, start with ₹50 lakh, and run your company for 5-10 years — pricing, hiring, marketing, debt, capex, and expansion decisions all flow through a real financial model to a final valuation. Pure client-side simulation, no backend." />
+<title>Build Your Own Company · Business Simulation</title>
+<meta name="description" content="Pick an industry, start with ₹50 lakh, and run your company for 5-10 years · pricing, hiring, marketing, debt, capex, and expansion decisions all flow through a real financial model to a final valuation. Pure client-side simulation, no backend." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 75 L35 55 L50 65 L65 35 L80 45' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="workspace.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -16,11 +17,11 @@
     <span class="dot" aria-hidden="true"></span>
     <div>
       <h1>Build Your Own Company</h1>
-      <div class="sub">A business simulation — 5 industries, real financial engine, one shot to build value</div>
+      <div class="sub">A business simulation · 5 industries, real financial engine, one shot to build value</div>
     </div>
   </div>
   <div class="header-links">
-    <a href="https://nnd1106.github.io/" target="_blank" rel="noopener">← Portfolio</a>
+    <a href="/" target="_blank" rel="noopener">← Portfolio</a>
     <a href="https://github.com/Nnd1106/build-your-company" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -32,13 +33,7 @@
 
     <div class="hero-card">
       <p class="section-label">How it works</p>
-      <p class="hero-text">
-        You start with <strong>₹50 lakh</strong> in capital. Pick an industry, pick a simulation length, then run
-        your company one year at a time — pricing, hiring, marketing spend, debt, capex, and expansion. Every
-        decision flows through a real Revenue → EBITDA → Net Income → Cash Flow model, year over year, with random
-        events that respond to how you've been playing. At the end, your company gets a real valuation — with the
-        math shown, not just a number.
-      </p>
+      <p class="hero-text">You have <strong>₹50 lakh</strong> to start a company. Choose an industry and decide how many years to run it. Each year, set prices, hire people and decide how much to borrow. At the end, see how your cash flow translates into a valuation.</p>
     </div>
 
     <div class="setup-section">
@@ -79,7 +74,7 @@
         </div>
 
         <div class="decision-item">
-          <div class="control-label"><span>Hiring — net change in headcount</span><span class="value" id="hires-val">0</span></div>
+          <div class="control-label"><span>Hiring · net change in headcount</span><span class="value" id="hires-val">0</span></div>
           <input type="range" id="hires-input" min="-5" max="10" step="1" value="0" />
           <div class="range-scale"><span>Layoffs</span><span>Hire</span></div>
         </div>
@@ -91,7 +86,7 @@
         </div>
 
         <div class="decision-item">
-          <div class="control-label"><span>Capex — equipment/infrastructure (₹L)</span><span class="value" id="capex-val">0</span></div>
+          <div class="control-label"><span>Capex · equipment/infrastructure (₹L)</span><span class="value" id="capex-val">0</span></div>
           <input type="range" id="capex-input" min="0" max="30" step="0.5" value="0" />
           <div class="range-scale"><span>None</span><span>Heavy investment</span></div>
         </div>
@@ -111,7 +106,7 @@
 
       <label class="expand-toggle" id="expand-toggle-label">
         <input type="checkbox" id="expand-input" />
-        <span>Expand this year — open a new location/market (<strong><span id="expand-cost">—</span></strong>). Higher risk, higher reward: raises your capacity ceiling and long-run growth, but adds ongoing fixed cost.</span>
+        <span>Expand this year · open a new location/market (<strong><span id="expand-cost">—</span></strong>). Higher risk, higher reward: raises your capacity ceiling and long-run growth, but adds ongoing fixed cost.</span>
       </label>
 
       <div class="decision-footer">
@@ -192,7 +187,7 @@
 </main>
 
 <footer class="footer-note">
-  <span>&copy; 2026 Niranjan Desai. Built with vanilla HTML/CSS/JS + Chart.js — no frameworks, no backend, no APIs, nothing saved anywhere. Pure client-side simulation.</span>
+  <span>&copy; 2026 Niranjan Desai. Built with vanilla HTML/CSS/JS + Chart.js · no frameworks, no backend, no APIs, nothing saved anywhere. Pure client-side simulation.</span>
   <span class="footer-links">
     <a href="https://github.com/Nnd1106" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:mr.niranjandesai@gmail.com">Email</a>
@@ -207,5 +202,6 @@
 <script src="assets/js/narrative.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="chart-access.js"></script>
 </body>
 </html>
